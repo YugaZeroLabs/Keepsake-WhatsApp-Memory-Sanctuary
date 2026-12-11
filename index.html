@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full w-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#6b9080" />
+  <title>Keepsake — Cozy WhatsApp Memory Sanctuary</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- JSZip for reading .zip WhatsApp exports -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Google Fonts for Editorial Memoir & Clean UI -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .font-serif-cozy {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(140, 122, 107, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(140, 122, 107, 0.45); }
+
+    /* True Liquid Glassmorphism Utilities */
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 100%);
+      backdrop-filter: blur(28px) saturate(210%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 16px 44px 0 rgba(82, 121, 111, 0.14), inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.25);
+    }
+    .glass-panel-dark {
+      background: linear-gradient(135deg, rgba(38, 33, 31, 0.38) 0%, rgba(20, 17, 16, 0.18) 100%);
+      backdrop-filter: blur(28px) saturate(210%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 16px 44px 0 rgba(0, 0, 0, 0.5), inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 2px 0 rgba(255, 255, 255, 0.06);
+    }
+    .glass-bubble-me {
+      background: linear-gradient(135deg, rgba(164, 195, 178, 0.34) 0%, rgba(107, 144, 128, 0.16) 100%);
+      backdrop-filter: blur(22px) saturate(195%);
+      -webkit-backdrop-filter: blur(22px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow: 0 8px 28px -4px rgba(82, 121, 111, 0.16), inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.85);
+    }
+    .glass-bubble-other {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.16) 100%);
+      backdrop-filter: blur(22px) saturate(195%);
+      -webkit-backdrop-filter: blur(22px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 28px -4px rgba(136, 118, 102, 0.12), inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    /* Soft Organic Paper & Glass Background Pattern */
+    .cozy-pattern {
+      background-image: radial-gradient(rgba(107, 144, 128, 0.18) 1.25px, transparent 1.25px),
+                        radial-gradient(rgba(181, 131, 90, 0.14) 1.25px, transparent 1.25px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes blobDrift {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(28px, -24px) scale(1.06); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+    .animate-float { animation: floatSlow 5s ease-in-out infinite; }
+    .animate-blob { animation: blobDrift 14s ease-in-out infinite; }
+  </style>
+</head>
+<body class="h-full w-full overflow-hidden select-none bg-[#eee8de] text-[#3a322c]">
+
+  <!-- GLOBAL AMBIENT PASTEL ORBS (Vibrant Liquid Blobs Behind Ultra-Transparent Glass) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="animate-blob absolute -top-24 -left-20 w-[32rem] h-[32rem] rounded-full bg-[#74b49b]/70 blur-[80px]"></div>
+    <div class="animate-blob absolute top-1/4 -right-24 w-[34rem] h-[34rem] rounded-full bg-[#f49f88]/65 blur-[90px]" style="animation-delay: -4s;"></div>
+    <div class="animate-blob absolute -bottom-24 left-1/4 w-[32rem] h-[32rem] rounded-full bg-[#f2c46d]/65 blur-[85px]" style="animation-delay: -8s;"></div>
+    <div class="animate-blob absolute top-1/2 left-1/3 w-[24rem] h-[24rem] rounded-full bg-[#9ec1e6]/50 blur-[85px]" style="animation-delay: -11s;"></div>
+  </div>
+
+  <div id="app" class="h-full w-full flex flex-col relative z-10 overflow-hidden">
+
+    <!-- 1. COZY ONBOARDING / DROP SCREEN -->
+    <div id="upload-screen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+      <div class="relative z-10 max-w-xl w-full glass-panel rounded-[2.5rem] p-6 sm:p-10 text-center">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-3xl bg-gradient-to-br from-[#6b9080] to-[#a4c3b2] flex items-center justify-center text-white shadow-lg shadow-[#6b9080]/30 animate-float">
+          <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+
+        <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-[#eef5f0]/80 text-[#52796f] border border-[#cce0ce]/60 mb-3 backdrop-blur-md">
+          Keepsake Memory Sanctuary
+        </span>
+
+        <h1 class="font-serif-cozy text-3xl sm:text-4xl font-semibold text-[#2c2520] mb-3">
+          Curl up with your old chats.
+        </h1>
+        <p class="text-[#75685c] text-sm mb-5 leading-relaxed">
+          Drop your exported WhatsApp <code class="text-[#52796f] bg-white/60 px-1.5 py-0.5 rounded-md font-medium">.txt</code> or <code class="text-[#52796f] bg-white/60 px-1.5 py-0.5 rounded-md font-medium">.zip</code> backup below. Experience your memories in a frosted glass sanctuary.
+        </p>
+
+        <!-- Zero-Data Privacy Guarantee Pill -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/65 border border-[#d8c7b8]/80 text-[#4a3e35] text-xs font-medium mb-6 shadow-sm backdrop-blur-md">
+          <svg class="w-3.5 h-3.5 text-[#52796f] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          <span>100% Client-Side: Your chats never leave your device & are never saved</span>
+        </div>
+
+        <!-- Pillowy Glass Dropzone -->
+        <label id="dropzone" class="cursor-pointer group flex flex-col items-center justify-center border-2 border-dashed border-white/75 hover:border-[#6b9080] bg-white/20 hover:bg-white/40 rounded-[2rem] p-6 sm:p-8 transition-all duration-300 backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)]">
+          <input type="file" id="file-input" multiple accept=".txt,.zip,image/*,audio/*,video/*" class="hidden" />
+          <div class="w-12 h-12 rounded-2xl bg-[#f2ebe1] group-hover:bg-[#6b9080] text-[#6b9080] group-hover:text-white flex items-center justify-center mb-3 transition-colors duration-300 shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+          </div>
+          <span class="text-sm font-semibold text-[#3a322c]">Click to choose or gently drop your chat file</span>
+          <span class="text-xs text-[#8c7f73] mt-1">Supports .txt, .zip archives & companion media</span>
+        </label>
+
+        <div class="flex items-center my-6">
+          <div class="flex-1 border-t border-[#ece2d6]"></div>
+          <span class="px-3 text-xs text-[#9c8e80] font-serif-cozy italic">or explore a sample memory</span>
+          <div class="flex-1 border-t border-[#ece2d6]"></div>
+        </div>
+
+        <button id="demo-btn" class="w-full py-3.5 px-5 rounded-2xl bg-white/35 hover:bg-white/60 active:scale-[0.98] text-[#4a3e35] font-semibold text-sm transition flex items-center justify-center gap-2 border border-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)] backdrop-blur-xl">
+          <span>🍵 Open Cozy Roadtrip Demo</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. COZY READER SCREEN -->
+    <div id="reader-screen" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+      
+      <!-- Frosted Glass Header -->
+      <header id="top-bar" class="px-3 sm:px-6 py-2.5 glass-panel border-b border-[#e6dec8]/60 flex flex-col gap-2 shrink-0 z-20 transition-all duration-300">
+        <div class="flex items-center justify-between gap-2">
+          <!-- Left: Back & Title -->
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="back-upload-btn" title="Upload another file" class="p-2 rounded-2xl hover:bg-black/5 active:scale-95 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            </button>
+            <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-[#6b9080] to-[#a4c3b2] flex items-center justify-center text-white font-serif-cozy font-bold text-sm shadow-sm shrink-0">
+              ✨
+            </div>
+            <div class="min-w-0">
+              <h2 id="chat-title" class="font-serif-cozy font-bold text-sm sm:text-base truncate">Conversation</h2>
+              <p id="chat-subtitle" class="text-[11px] opacity-70 truncate">0 moments</p>
+            </div>
+          </div>
+
+          <!-- Center (Desktop): Glass Perspective Switcher Pills -->
+          <div class="hidden md:flex items-center gap-1.5 bg-black/5 px-3 py-1.5 rounded-full border border-black/5 overflow-x-auto max-w-md backdrop-blur-md">
+            <span class="text-[11px] opacity-65 mr-1 shrink-0 font-medium">View as:</span>
+            <div id="participant-pills" class="flex items-center gap-1"></div>
+          </div>
+
+          <!-- Right: Soft Glass Tools & Theme Selector -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <div class="relative hidden sm:block">
+              <input id="search-input" type="text" placeholder="Search memories..." class="w-36 focus:w-52 transition-all bg-black/5 text-xs rounded-full pl-8 pr-3 py-2 border border-black/10 focus:outline-none focus:border-[#6b9080] backdrop-blur-md" />
+              <svg class="w-3.5 h-3.5 opacity-50 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </div>
+
+            <select id="date-jumper" class="bg-black/5 text-xs rounded-full px-2.5 py-2 border border-black/10 focus:outline-none cursor-pointer max-w-[125px] sm:max-w-none backdrop-blur-md">
+              <option value="">📅 Day...</option>
+            </select>
+
+            <button id="random-btn" title="Drift to a Random Memory" class="hidden sm:flex px-3.5 py-2 rounded-full bg-[#e8d5c4]/80 hover:bg-[#e8d5c4] text-[#6e4228] text-xs font-semibold transition items-center gap-1.5 shadow-sm backdrop-blur-md">
+              <span>✨</span>
+              <span class="hidden lg:inline">Random Memory</span>
+            </button>
+
+            <button id="starred-toggle-btn" title="Bookmarked Messages" class="hidden sm:flex px-3 py-2 rounded-full bg-black/5 hover:bg-black/10 text-xs items-center gap-1 transition border border-black/10 backdrop-blur-md">
+              <span>⭐</span>
+              <span id="starred-count">0</span>
+            </button>
+
+            <button id="insights-btn" title="Living Memory Analytics & Insights" class="hidden sm:flex px-3.5 py-2 rounded-full bg-[#6b9080] hover:bg-[#587b6c] text-white text-xs font-semibold transition items-center gap-1.5 shadow-sm backdrop-blur-md">
+              <span>📊</span>
+              <span class="hidden md:inline">Insights</span>
+            </button>
+
+            <button id="privacy-lock-btn" title="Instant Privacy Blur (Shortcut: Esc)" class="hidden sm:flex px-3 py-2 rounded-full bg-black/5 hover:bg-black/15 text-xs font-semibold transition items-center gap-1.5 border border-black/10 backdrop-blur-md">
+              <span>🔒</span>
+              <span class="hidden lg:inline">Lock</span>
+            </button>
+
+            <select id="theme-select" class="bg-black/5 text-xs rounded-full px-2.5 py-2 border border-black/10 focus:outline-none cursor-pointer font-medium backdrop-blur-md">
+              <option value="matcha">🍵 Matcha</option>
+              <option value="rose">🌸 Rose</option>
+              <option value="cocoa">🍫 Cocoa</option>
+              <option value="memoir">📖 Novel</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Mobile-only Glass Perspective & Search Bar Row -->
+        <div class="flex md:hidden items-center justify-between gap-2 pt-1 border-t border-black/5">
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
+            <span class="text-[10px] opacity-60 shrink-0 font-semibold uppercase">View:</span>
+            <div id="mobile-participant-pills" class="flex items-center gap-1"></div>
+          </div>
+          <input id="mobile-search-input" type="text" placeholder="🔍 Search..." class="w-28 focus:w-40 transition-all bg-black/5 text-[11px] rounded-full px-3 py-1 border border-black/10 focus:outline-none backdrop-blur-md" />
+        </div>
+      </header>
+
+      <!-- Chat Stream Viewport -->
+      <main id="chat-viewport" class="flex-1 overflow-y-auto px-3 sm:px-6 py-5 cozy-pattern transition-colors duration-500 select-text">
+        <div id="messages-container" class="max-w-3xl mx-auto space-y-2.5 pb-6"></div>
+      </main>
+
+      <!-- Mobile-only Frosted Glass Bottom Navigation Bar -->
+      <nav class="sm:hidden glass-panel border-t border-[#e6dec8]/60 px-3 py-2 flex items-center justify-around shrink-0 z-20">
+        <button id="mob-random-btn" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-[#6e4228] active:scale-95 transition">
+          <span class="text-base">✨</span>
+          <span>Random</span>
+        </button>
+        <button id="mob-starred-btn" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-[#3a322c] active:scale-95 transition">
+          <span class="text-base">⭐ <span id="mob-starred-count">0</span></span>
+          <span>Saved</span>
+        </button>
+        <button id="mob-insights-btn" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-[#52796f] active:scale-95 transition">
+          <span class="text-base">📊</span>
+          <span>Heartbeats</span>
+        </button>
+        <button id="mob-lock-btn" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-[#75685c] active:scale-95 transition">
+          <span class="text-base">🔒</span>
+          <span>Privacy Lock</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- 3. LIVING MEMORY INSIGHTS MODAL (Glass Card) -->
+    <div id="insights-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-md flex items-center justify-center p-4">
+      <div id="insights-panel" class="glass-panel text-[#2c2520] rounded-[2.25rem] max-w-4xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto space-y-6 transition-colors duration-300">
+        <div id="insights-header" class="flex items-start justify-between border-b border-[#e6dec8]/80 pb-4">
+          <div>
+            <span id="insights-badge" class="text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#eef5f0] text-[#52796f] font-semibold backdrop-blur-md">Living Memory Sanctuary</span>
+            <h3 id="insights-title" class="font-serif-cozy text-2xl font-bold text-[#2c2520] mt-1">Conversation Story & Heartbeat</h3>
+            <p id="insights-subtitle" class="text-xs text-[#75685c]">Click any word, emoji, or peak date below to teleport directly to that memory</p>
+          </div>
+          <button id="close-insights-btn" class="p-2 rounded-2xl bg-black/10 hover:bg-black/20 text-lg leading-none transition">&times;</button>
+        </div>
+        <div id="insights-body" class="space-y-6"></div>
+      </div>
+    </div>
+
+    <!-- 4. LOCAL PRIVACY BLUR / SESSION PIN OVERLAY -->
+    <div id="privacy-overlay" class="hidden fixed inset-0 z-50 bg-[#1c1816]/30 backdrop-blur-2xl flex items-center justify-center p-4 transition-all duration-300 select-none">
+      <div class="glass-panel text-[#2c2520] rounded-[2.5rem] max-w-sm w-full p-7 sm:p-8 text-center shadow-2xl border border-white/75 space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-[#6b9080] to-[#a4c3b2] text-white flex items-center justify-center text-2xl shadow-lg">
+          🔒
+        </div>
+        <div>
+          <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#eef5f0] text-[#52796f] font-semibold">
+            Shoulder-Surfing Protection
+          </span>
+          <h3 class="font-serif-cozy text-2xl font-bold text-[#2c2520] mt-2">Sanctuary Frosted</h3>
+          <p id="privacy-status-text" class="text-xs text-[#6e6259] mt-1 leading-relaxed">
+            Your messages are hidden behind frosted glass. Press <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-[#d8c7b8] text-[10px] font-semibold">Esc</kbd> or click below to resume reading.
+          </p>
+        </div>
+
+        <!-- Unlock Form -->
+        <div id="unlock-section" class="space-y-3">
+          <input id="unlock-pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN" class="hidden w-full text-center tracking-[0.6em] font-bold text-lg py-3 px-4 rounded-2xl bg-white/85 border border-[#d8c7b8] focus:outline-none focus:border-[#6b9080]" />
+          <p id="unlock-error" class="hidden text-xs text-rose-600 font-semibold">Incorrect PIN. Try again.</p>
+          <button id="unlock-btn" class="w-full py-3.5 px-5 rounded-2xl bg-[#6b9080] hover:bg-[#587b6c] text-white font-semibold text-sm shadow-md transition active:scale-[0.98]">
+            🔓 Resume Reading
+          </button>
+        </div>
+
+        <!-- Optional Session PIN Setup Toggle -->
+        <div class="pt-3 border-t border-[#e6dec8]/80">
+          <button id="toggle-pin-setup-btn" class="text-xs font-semibold text-[#52796f] hover:underline">
+            + Set a temporary 4-digit PIN for this session
+          </button>
+          <div id="pin-setup-box" class="hidden mt-3 space-y-2.5">
+            <input id="new-pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="New 4-digit PIN" class="w-full text-center tracking-[0.5em] font-bold text-sm py-2.5 px-3 rounded-xl bg-white/85 border border-[#d8c7b8] focus:outline-none focus:border-[#6b9080]" />
+            <div class="flex gap-2">
+              <button id="save-pin-btn" class="flex-1 py-2 rounded-xl bg-[#4a3e35] hover:bg-[#3a322c] text-white text-xs font-semibold transition">
+                Save Session PIN
+              </button>
+              <button id="clear-pin-btn" class="hidden py-2 px-3 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-semibold transition">
+                Remove PIN
+              </button>
+            </div>
+            <p class="text-[10px] text-[#75685c]">Stored only in temporary tab RAM—wipes when tab closes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allMessages = [];
+    let participants = [];
+    let activeUser = '';
+    let currentTheme = 'matcha';
+    let starredIds = new Set();
+    let showOnlyStarred = false;
+    let searchQuery = '';
+    let mediaMap = {};
+    let filteredCache = [];
+    let renderWindow = { start: 0, end: 250 };
+    const WINDOW_BATCH = 200;
+
+    const uploadScreen = document.getElementById('upload-screen');
+    const readerScreen = document.getElementById('reader-screen');
+    const fileInput = document.getElementById('file-input');
+    const dropzone = document.getElementById('dropzone');
+    const demoBtn = document.getElementById('demo-btn');
+    const backUploadBtn = document.getElementById('back-upload-btn');
+    const chatTitle = document.getElementById('chat-title');
+    const chatSubtitle = document.getElementById('chat-subtitle');
+    const participantPills = document.getElementById('participant-pills');
+    const mobileParticipantPills = document.getElementById('mobile-participant-pills');
+    const messagesContainer = document.getElementById('messages-container');
+    const chatViewport = document.getElementById('chat-viewport');
+    const searchInput = document.getElementById('search-input');
+    const mobileSearchInput = document.getElementById('mobile-search-input');
+    const dateJumper = document.getElementById('date-jumper');
+    const randomBtn = document.getElementById('random-btn');
+    const starredToggleBtn = document.getElementById('starred-toggle-btn');
+    const starredCount = document.getElementById('starred-count');
+    const mobStarredCount = document.getElementById('mob-starred-count');
+    const themeSelect = document.getElementById('theme-select');
+    const topBar = document.getElementById('top-bar');
+    const insightsBtn = document.getElementById('insights-btn');
+    const insightsModal = document.getElementById('insights-modal');
+    const insightsPanel = document.getElementById('insights-panel');
+    const insightsHeader = document.getElementById('insights-header');
+    const insightsBadge = document.getElementById('insights-badge');
+    const insightsTitle = document.getElementById('insights-title');
+    const insightsSubtitle = document.getElementById('insights-subtitle');
+    const closeInsightsBtn = document.getElementById('close-insights-btn');
+    const insightsBody = document.getElementById('insights-body');
+    const mobRandomBtn = document.getElementById('mob-random-btn');
+    const mobStarredBtn = document.getElementById('mob-starred-btn');
+    const mobInsightsBtn = document.getElementById('mob-insights-btn');
+    const privacyLockBtn = document.getElementById('privacy-lock-btn');
+    const mobLockBtn = document.getElementById('mob-lock-btn');
+    const privacyOverlay = document.getElementById('privacy-overlay');
+    const unlockBtn = document.getElementById('unlock-btn');
+    const unlockPinInput = document.getElementById('unlock-pin-input');
+    const unlockError = document.getElementById('unlock-error');
+    const privacyStatusText = document.getElementById('privacy-status-text');
+    const togglePinSetupBtn = document.getElementById('toggle-pin-setup-btn');
+    const pinSetupBox = document.getElementById('pin-setup-box');
+    const newPinInput = document.getElementById('new-pin-input');
+    const savePinBtn = document.getElementById('save-pin-btn');
+    const clearPinBtn = document.getElementById('clear-pin-btn');
+
+    let isPrivacyLocked = false;
+    let sessionPin = '';
+
+    function lockScreen() {
+      if (readerScreen.classList.contains('hidden')) return;
+      isPrivacyLocked = true;
+      privacyOverlay.classList.remove('hidden');
+      unlockError.classList.add('hidden');
+      pinSetupBox.classList.add('hidden');
+      if (sessionPin) {
+        unlockPinInput.value = '';
+        unlockPinInput.classList.remove('hidden');
+        privacyStatusText.textContent = 'Session PIN is active. Enter your 4-digit PIN below to unlock.';
+        setTimeout(() => unlockPinInput.focus(), 50);
+      } else {
+        unlockPinInput.classList.add('hidden');
+        privacyStatusText.innerHTML = 'Your messages are hidden behind frosted glass. Press <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-[#d8c7b8] text-[10px] font-semibold">Esc</kbd> or click below to resume reading.';
+      }
+    }
+
+    function attemptUnlock() {
+      if (sessionPin) {
+        if (unlockPinInput.value === sessionPin) {
+          isPrivacyLocked = false;
+          privacyOverlay.classList.add('hidden');
+          unlockPinInput.value = '';
+          unlockError.classList.add('hidden');
+        } else {
+          unlockError.classList.remove('hidden');
+          unlockPinInput.value = '';
+          unlockPinInput.focus();
+        }
+      } else {
+        isPrivacyLocked = false;
+        privacyOverlay.classList.add('hidden');
+      }
+    }
+
+    if (privacyLockBtn) privacyLockBtn.addEventListener('click', lockScreen);
+    if (mobLockBtn) mobLockBtn.addEventListener('click', lockScreen);
+    if (unlockBtn) unlockBtn.addEventListener('click', attemptUnlock);
+
+    if (unlockPinInput) {
+      unlockPinInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') attemptUnlock();
+      });
+    }
+
+    if (togglePinSetupBtn) {
+      togglePinSetupBtn.addEventListener('click', () => {
+        pinSetupBox.classList.toggle('hidden');
+        if (!pinSetupBox.classList.contains('hidden')) {
+          newPinInput.focus();
+        }
+      });
+    }
+
+    if (savePinBtn) {
+      savePinBtn.addEventListener('click', () => {
+        const val = newPinInput.value.trim();
+        if (val.length < 4) return;
+        sessionPin = val;
+        newPinInput.value = '';
+        pinSetupBox.classList.add('hidden');
+        clearPinBtn.classList.remove('hidden');
+        togglePinSetupBtn.textContent = '🔒 4-Digit Session PIN Active (Change)';
+        lockScreen();
+      });
+    }
+
+    if (clearPinBtn) {
+      clearPinBtn.addEventListener('click', () => {
+        sessionPin = '';
+        newPinInput.value = '';
+        clearPinBtn.classList.add('hidden');
+        pinSetupBox.classList.add('hidden');
+        togglePinSetupBtn.textContent = '+ Set a temporary 4-digit PIN for this session';
+        lockScreen();
+      });
+    }
+
+    // Quick Boss-Key / Shoulder-Surfing Shortcut: Press Esc to toggle blur (or lock if PIN set)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !readerScreen.classList.contains('hidden')) {
+        if (!insightsModal.classList.contains('hidden')) {
+          insightsModal.classList.add('hidden');
+          return;
+        }
+        if (!isPrivacyLocked) {
+          lockScreen();
+        } else if (!sessionPin) {
+          attemptUnlock();
+        }
+      }
+    });
+
+    const STOP_WORDS = new Set([
+      'the','and','for','that','this','with','you','are','was','have','had','not','but','what','all','were','when','we','there','can','your','which','their','said','will','each','about','how','out','them','then','she','many','some','these','would','other','into','has','more','her','two','like','him','see','time','could','make','than','first','been','its','who','now','people','made','over','did','down','only','way','find','use','may','long','little','very','after','words','called','just','where','most','know','get','through','back','much','good','new','write','our','too','any','day','same','right','look','think','also','around','another','came','come','work','three','must','because','does','part','even','place','well','such','here','take','why','things','help','put','years','different','away','again','off','went','old','number','great','tell','say','small','every','found','still','between','name','should','home','big','give','line','set','own','under','read','last','never','left','end','along','while','might','next','sound','below','saw','something','thought','both','few','those','always','looked','show','large','often','together','asked','house','dont','world','going','want','omitted','media','attached','file','image','video','audio','hai','hain','mein','aur','kya','nahi','toh','bhi','tha','thi','ek','se','ko','ka','ki','ke','par','pe','ye','yeh','wo','woh','kar','raha','rahi','hum','tum','aap','bhai','yaar','bro','guys','yes','yeah','okay','acha','accha','haan','hmm','haha','lol','really','literally','wait'
+    ]);
+
+    const PALETTES = {
+      matcha: {
+        bodyBg: 'bg-[#eee8de] text-[#2c2520]',
+        topBar: 'glass-panel text-[#2c2520]',
+        meBubble: 'glass-bubble-me text-[#1d2e24]',
+        otherBubble: 'glass-bubble-other text-[#2c2520]',
+        dateBadge: 'glass-panel text-[#4a4037]'
+      },
+      rose: {
+        bodyBg: 'bg-[#f8ebe7] text-[#403230]',
+        topBar: 'glass-panel text-[#403230]',
+        meBubble: 'bg-[#f5c7be]/32 backdrop-blur-2xl text-[#422622] border border-white/75 shadow-[0_8px_28px_-4px_rgba(201,122,99,0.18),inset_0_1.5px_1.5px_rgba(255,255,255,0.85)]',
+        otherBubble: 'glass-bubble-other text-[#403230]',
+        dateBadge: 'glass-panel text-[#7d605b]'
+      },
+      cocoa: {
+        bodyBg: 'bg-[#171413] text-[#ede4dc]',
+        topBar: 'glass-panel-dark text-[#ede4dc]',
+        meBubble: 'bg-[#3c5247]/35 backdrop-blur-2xl text-[#f0f7f4] border border-white/25 shadow-[0_8px_28px_-4px_rgba(0,0,0,0.45),inset_0_1.5px_1.5px_rgba(255,255,255,0.22)]',
+        otherBubble: 'glass-panel-dark text-[#ede4dc]',
+        dateBadge: 'glass-panel-dark text-[#c9bbb0]'
+      },
+      memoir: {
+        bodyBg: 'bg-[#f5eee2] text-[#2c2520]',
+        topBar: 'glass-panel text-[#2c2520]',
+        meBubble: '',
+        otherBubble: '',
+        dateBadge: 'glass-panel text-[#6e5f52]'
+      }
+    };
+
+    function parseWhatsAppText(rawText) {
+      const lines = rawText.split(/\r?\n/);
+      const parsed = [];
+      const lineRegex = /^\[?(\d{1,4}[\/\.\-]\d{1,2}[\/\.\-]\d{1,4})[,\s]+(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[apAP]\.?[mM]\.?)?)\]?(?:\s*-\s*|\s+)(.*)$/;
+      let currentMsg = null;
+
+      lines.forEach((line, idx) => {
+        const cleanLine = line.replace(/[\u200e\u200f]/g, '');
+        const match = cleanLine.match(lineRegex);
+        if (match) {
+          if (currentMsg) parsed.push(currentMsg);
+          const [, dateStr, timeStr, rest] = match;
+          const colonIdx = rest.indexOf(': ');
+          if (colonIdx !== -1 && colonIdx < 45) {
+            currentMsg = {
+              id: idx,
+              date: dateStr.trim(),
+              time: timeStr.trim(),
+              sender: rest.slice(0, colonIdx).trim(),
+              text: rest.slice(colonIdx + 2),
+              isSystem: false
+            };
+          } else {
+            if (/messages and calls are end-to-end encrypted/i.test(rest)) {
+              currentMsg = null;
+              return;
+            }
+            currentMsg = {
+              id: idx,
+              date: dateStr.trim(),
+              time: timeStr.trim(),
+              sender: 'System',
+              text: rest,
+              isSystem: true
+            };
+          }
+        } else if (currentMsg) {
+          currentMsg.text += '\n' + cleanLine;
+        }
+      });
+      if (currentMsg) parsed.push(currentMsg);
+      return parsed;
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList);
+      let chatText = '';
+      let chatName = 'Cherished Conversation';
+      Object.values(mediaMap).forEach(url => URL.revokeObjectURL(url));
+      mediaMap = {};
+
+      for (const file of files) {
+        if (file.name.endsWith('.zip') && window.JSZip) {
+          chatName = file.name.replace(/\.zip$/i, '');
+          const zip = await JSZip.loadAsync(file);
+          for (const [relativePath, zipEntry] of Object.entries(zip.files)) {
+            if (zipEntry.dir) continue;
+            const baseName = relativePath.split('/').pop();
+            if (baseName.endsWith('.txt') && !chatText) {
+              chatText = await zipEntry.async('string');
+            } else if (/\.(jpg|jpeg|png|webp|gif|mp3|ogg|opus|wav)$/i.test(baseName)) {
+              const blob = await zipEntry.async('blob');
+              mediaMap[baseName] = URL.createObjectURL(blob);
+            }
+          }
+        } else if (file.name.endsWith('.txt')) {
+          chatName = file.name.replace(/\.txt$/i, '');
+          chatText = await file.text();
+        } else if (/\.(jpg|jpeg|png|webp|gif|mp3|ogg|opus|wav)$/i.test(file.name)) {
+          mediaMap[file.name] = URL.createObjectURL(file);
+        }
+      }
+
+      if (!chatText) return;
+      loadConversation(chatName, chatText);
+    }
+
+    function loadConversation(title, rawText) {
+      allMessages = parseWhatsAppText(rawText);
+      starredIds.clear();
+      showOnlyStarred = false;
+      searchQuery = '';
+      searchInput.value = '';
+      starredCount.textContent = '0';
+
+      const counts = {};
+      allMessages.forEach(m => {
+        if (!m.isSystem) counts[m.sender] = (counts[m.sender] || 0) + 1;
+      });
+      participants = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      activeUser = participants[0] || '';
+
+      chatTitle.textContent = title;
+      chatSubtitle.textContent = `${allMessages.length.toLocaleString()} messages • ${participants.join(', ')}`;
+
+      renderParticipantPills();
+      populateDateJumper();
+      applyThemeStyles();
+      renderMessages(true);
+
+      uploadScreen.classList.add('hidden');
+      readerScreen.classList.remove('hidden');
+    }
+
+    function renderParticipantPills() {
+      participantPills.innerHTML = '';
+      if (mobileParticipantPills) mobileParticipantPills.innerHTML = '';
+      participants.forEach(person => {
+        const isActive = person === activeUser;
+        const createBtn = () => {
+          const btn = document.createElement('button');
+          btn.className = `px-2.5 py-1 rounded-full text-[11px] font-medium transition whitespace-nowrap backdrop-blur-md ${
+            isActive ? 'bg-[#6b9080] text-white shadow-sm' : 'opacity-75 hover:opacity-100 bg-black/5'
+          }`;
+          btn.textContent = person;
+          btn.onclick = () => {
+            activeUser = person;
+            renderParticipantPills();
+            renderMessages(false);
+          };
+          return btn;
+        };
+        participantPills.appendChild(createBtn());
+        if (mobileParticipantPills) mobileParticipantPills.appendChild(createBtn());
+      });
+    }
+
+    function populateDateJumper() {
+      const uniqueDates = [...new Set(allMessages.map(m => m.date))];
+      dateJumper.innerHTML = `<option value="">📅 ${uniqueDates.length} Days</option>`;
+      uniqueDates.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        dateJumper.appendChild(opt);
+      });
+    }
+
+    function formatMessageText(text) {
+      const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      if (!searchQuery.trim()) return escaped.replace(/\n/g, '<br/>');
+      const safeQ = searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return escaped
+        .replace(new RegExp(`(${safeQ})`, 'gi'), '<mark class="bg-amber-300/95 text-stone-900 px-1 rounded shadow-sm">$1</mark>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    function extractMediaAttachment(text) {
+      for (const [fileName, url] of Object.entries(mediaMap)) {
+        if (text.includes(fileName)) {
+          if (/\.(jpg|jpeg|png|webp|gif)$/i.test(fileName)) {
+            return `<img src="${url}" alt="${fileName}" class="rounded-2xl max-h-72 w-auto object-cover mb-2 shadow-sm border border-white/20" />`;
+          }
+          if (/\.(mp3|ogg|opus|wav)$/i.test(fileName)) {
+            return `<audio controls src="${url}" class="w-60 h-9 mb-2"></audio>`;
+          }
+        }
+      }
+      return '';
+    }
+
+    function applyThemeStyles() {
+      const p = PALETTES[currentTheme] || PALETTES.matcha;
+      document.body.className = `h-full w-full overflow-hidden select-none transition-colors duration-500 ${p.bodyBg}`;
+      topBar.className = `px-4 sm:px-6 py-3 backdrop-blur-xl border-b flex flex-wrap items-center justify-between gap-3 shrink-0 z-20 transition-all duration-300 ${p.topBar}`;
+    }
+
+    function renderMessages(resetWindow = true) {
+      if (resetWindow) {
+        filteredCache = allMessages.filter(msg => {
+          if (showOnlyStarred && !starredIds.has(msg.id)) return false;
+          if (searchQuery.trim()) {
+            const q = searchQuery.toLowerCase();
+            return msg.text.toLowerCase().includes(q) || msg.sender.toLowerCase().includes(q);
+          }
+          return true;
+        });
+        renderWindow = { start: 0, end: Math.min(filteredCache.length, 250) };
+      }
+
+      messagesContainer.innerHTML = '';
+      let lastDate = null;
+      const p = PALETTES[currentTheme] || PALETTES.matcha;
+      const slice = filteredCache.slice(renderWindow.start, renderWindow.end);
+      const fragment = document.createDocumentFragment();
+
+      if (renderWindow.start > 0) {
+        const loadPrevWrap = document.createElement('div');
+        loadPrevWrap.className = 'flex justify-center py-3';
+        loadPrevWrap.innerHTML = `<button id="load-earlier-btn" class="px-4 py-1.5 rounded-full text-xs font-semibold glass-panel hover:scale-105 transition shadow-sm">↑ Load earlier memories (${renderWindow.start.toLocaleString()} above)</button>`;
+        fragment.appendChild(loadPrevWrap);
+      }
+
+      slice.forEach(msg => {
+        if (msg.date !== lastDate) {
+          lastDate = msg.date;
+          const dateEl = document.createElement('div');
+          dateEl.dataset.date = msg.date;
+          dateEl.className = 'flex justify-center my-5 sticky top-2 z-10';
+          dateEl.innerHTML = `<span class="px-4 py-1.5 rounded-full text-xs font-serif-cozy font-medium shadow-md ${p.dateBadge}">${msg.date}</span>`;
+          fragment.appendChild(dateEl);
+        }
+
+        if (msg.isSystem) {
+          const sysEl = document.createElement('div');
+          sysEl.className = 'flex justify-center my-3';
+          sysEl.innerHTML = `<div class="max-w-md text-center px-4 py-1.5 rounded-2xl text-xs font-serif-cozy italic opacity-85 shadow-sm ${p.dateBadge}">${formatMessageText(msg.text)}</div>`;
+          fragment.appendChild(sysEl);
+          return;
+        }
+
+        const isMe = msg.sender === activeUser;
+        const isStarred = starredIds.has(msg.id);
+        const mediaHtml = extractMediaAttachment(msg.text);
+
+        const row = document.createElement('div');
+        row.id = `msg-${msg.id}`;
+
+        if (currentTheme === 'memoir') {
+          row.className = 'py-3 px-5 rounded-2xl glass-panel hover:bg-white/45 transition group font-serif-cozy border-b border-white/60 shadow-sm';
+          row.innerHTML = `
+            <div class="flex items-baseline justify-between mb-1">
+              <span class="font-semibold text-sm ${isMe ? 'text-[#52796f]' : 'text-[#8c583a]'}">${msg.sender}</span>
+              <div class="flex items-center gap-2">
+                <button data-star="${msg.id}" class="opacity-60 group-hover:opacity-100 text-xs">${isStarred ? '⭐' : '☆'}</button>
+                <span class="text-[11px] opacity-60 font-sans">${msg.time}</span>
+              </div>
+            </div>
+            ${mediaHtml}
+            <p class="text-[16px] leading-relaxed">${formatMessageText(msg.text)}</p>
+          `;
+        } else {
+          // Pillowy Glass Chat Bubble Layout
+          row.className = `flex ${isMe ? 'justify-end' : 'justify-start'} group`;
+          const bubbleStyle = isMe
+            ? `${p.meBubble} rounded-[1.4rem] rounded-br-md shadow-md`
+            : `${p.otherBubble} rounded-[1.4rem] rounded-bl-md shadow-md`;
+
+          row.innerHTML = `
+            <div class="max-w-[80%] sm:max-w-[68%] px-4 py-2.5 transition-all ${bubbleStyle}">
+              ${!isMe ? `<div class="text-xs font-serif-cozy font-bold text-[#6b9080] mb-1">${msg.sender}</div>` : ''}
+              ${mediaHtml}
+              <div class="text-[14.5px] leading-relaxed break-words">${formatMessageText(msg.text)}</div>
+              <div class="flex items-center justify-end gap-1.5 mt-1 text-[10px] opacity-75">
+                <button data-star="${msg.id}" class="hover:scale-125 transition" title="Bookmark moment">${isStarred ? '⭐' : '☆'}</button>
+                <span>${msg.time}</span>
+              </div>
+            </div>
+          `;
+        }
+        fragment.appendChild(row);
+      });
+
+      if (renderWindow.end < filteredCache.length) {
+        const remaining = filteredCache.length - renderWindow.end;
+        const loadMoreWrap = document.createElement('div');
+        loadMoreWrap.className = 'flex justify-center py-4';
+        loadMoreWrap.innerHTML = `<button id="load-more-btn" class="px-4 py-1.5 rounded-full text-xs font-semibold glass-panel hover:scale-105 transition shadow-sm">↓ Load more memories (${remaining.toLocaleString()} remaining)</button>`;
+        fragment.appendChild(loadMoreWrap);
+      }
+
+      messagesContainer.appendChild(fragment);
+    }
+
+    function jumpToMessageSmoothly(msgId) {
+      let idx = filteredCache.findIndex(m => m.id === msgId);
+      if (idx === -1) {
+        showOnlyStarred = false;
+        searchQuery = '';
+        searchInput.value = '';
+        if (mobileSearchInput) mobileSearchInput.value = '';
+        renderMessages(true);
+        idx = filteredCache.findIndex(m => m.id === msgId);
+      }
+      if (idx === -1) return;
+
+      if (idx < renderWindow.start || idx >= renderWindow.end) {
+        renderWindow = {
+          start: Math.max(0, idx - 80),
+          end: Math.min(filteredCache.length, idx + 170)
+        };
+        renderMessages(false);
+      }
+
+      requestAnimationFrame(() => {
+        const targetEl = document.getElementById(`msg-${msgId}`);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetEl.classList.add('ring-4', 'ring-amber-400/80', 'rounded-3xl', 'transition-all', 'duration-500');
+          setTimeout(() => targetEl.classList.remove('ring-4', 'ring-amber-400/80'), 2400);
+        }
+      });
+    }
+
+    chatViewport.addEventListener('scroll', () => {
+      if (!filteredCache.length) return;
+      const { scrollTop, scrollHeight, clientHeight } = chatViewport;
+      if (scrollHeight - scrollTop - clientHeight < 500 && renderWindow.end < filteredCache.length) {
+        renderWindow.end = Math.min(filteredCache.length, renderWindow.end + WINDOW_BATCH);
+        renderMessages(false);
+      }
+    });
+
+    messagesContainer.addEventListener('click', (e) => {
+      if (e.target.id === 'load-earlier-btn') {
+        const prevHeight = chatViewport.scrollHeight;
+        renderWindow.start = Math.max(0, renderWindow.start - WINDOW_BATCH);
+        renderMessages(false);
+        chatViewport.scrollTop += (chatViewport.scrollHeight - prevHeight);
+        return;
+      }
+      if (e.target.id === 'load-more-btn') {
+        renderWindow.end = Math.min(filteredCache.length, renderWindow.end + WINDOW_BATCH);
+        renderMessages(false);
+        return;
+      }
+      const starBtn = e.target.closest('[data-star]');
+      if (!starBtn) return;
+      const id = Number(starBtn.dataset.star);
+      if (starredIds.has(id)) starredIds.delete(id);
+      else starredIds.add(id);
+      starredCount.textContent = starredIds.size;
+      if (mobStarredCount) mobStarredCount.textContent = starredIds.size;
+      renderMessages(showOnlyStarred);
+    });
+
+    themeSelect.addEventListener('change', (e) => {
+      currentTheme = e.target.value;
+      applyThemeStyles();
+      renderMessages(false);
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (mobileSearchInput) mobileSearchInput.value = searchQuery;
+      renderMessages(true);
+    });
+
+    if (mobileSearchInput) {
+      mobileSearchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        searchInput.value = searchQuery;
+        renderMessages(true);
+      });
+    }
+
+    dateJumper.addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      const targetMsg = allMessages.find(m => m.date === e.target.value);
+      if (targetMsg) jumpToMessageSmoothly(targetMsg.id);
+    });
+
+    randomBtn.addEventListener('click', () => {
+      const pool = allMessages.filter(m => !m.isSystem);
+      if (!pool.length) return;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      jumpToMessageSmoothly(chosen.id);
+    });
+
+    starredToggleBtn.addEventListener('click', () => {
+      showOnlyStarred = !showOnlyStarred;
+      renderMessages(true);
+    });
+
+    themeSelect.addEventListener('change', (e) => {
+      currentTheme = e.target.value;
+      applyThemeStyles();
+      renderMessages();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (mobileSearchInput) mobileSearchInput.value = searchQuery;
+      renderMessages();
+    });
+
+    if (mobileSearchInput) {
+      mobileSearchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        searchInput.value = searchQuery;
+        renderMessages();
+      });
+    }
+
+    dateJumper.addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      const el = messagesContainer.querySelector(`[data-date="${CSS.escape(e.target.value)}"]`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    randomBtn.addEventListener('click', () => {
+      const pool = allMessages.filter(m => !m.isSystem);
+      if (!pool.length) return;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      showOnlyStarred = false;
+      searchQuery = '';
+      searchInput.value = '';
+      renderMessages();
+      const targetEl = document.getElementById(`msg-${chosen.id}`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetEl.classList.add('ring-4', 'ring-amber-400/80', 'rounded-3xl', 'transition-all', 'duration-500');
+        setTimeout(() => targetEl.classList.remove('ring-4', 'ring-amber-400/80'), 2400);
+      }
+    });
+
+    starredToggleBtn.addEventListener('click', () => {
+      showOnlyStarred = !showOnlyStarred;
+      renderMessages();
+    });
+
+    if (mobRandomBtn) mobRandomBtn.addEventListener('click', () => randomBtn.click());
+    if (mobStarredBtn) mobStarredBtn.addEventListener('click', () => starredToggleBtn.click());
+    if (mobInsightsBtn) mobInsightsBtn.addEventListener('click', () => insightsBtn.click());
+
+    function extractHour(timeStr) {
+      const clean = timeStr.toLowerCase();
+      const isPM = clean.includes('pm');
+      const isAM = clean.includes('am');
+      const m = clean.match(/(\d{1,2}):(\d{2})/);
+      if (!m) return 12;
+      let h = parseInt(m[1], 10);
+      if (isPM && h < 12) h += 12;
+      if (isAM && h === 12) h = 0;
+      return h % 24;
+    }
+
+    insightsBtn.addEventListener('click', () => {
+      const nonSys = allMessages.filter(m => !m.isSystem);
+      if (!nonSys.length) return;
+
+      const wordMap = {};
+      const emojiMap = {};
+      const dateCounts = {};
+      const dateFirstId = {};
+      const monthCounts = {};
+      const personStats = {};
+      const slots = { morning: 0, afternoon: 0, evening: 0, night: 0 };
+      const emojiRegex = /[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu;
+      let totalWords = 0;
+
+      nonSys.forEach(m => {
+        dateCounts[m.date] = (dateCounts[m.date] || 0) + 1;
+        if (dateFirstId[m.date] === undefined) dateFirstId[m.date] = m.id;
+
+        const parts = m.date.split(/[\/\.\-]/);
+        const monthKey = parts.length >= 3 ? `${parts[1]}/${parts[2]}` : m.date;
+        monthCounts[monthKey] = (monthCounts[monthKey] || 0) + 1;
+
+        const hr = extractHour(m.time);
+        if (hr >= 6 && hr < 12) slots.morning++;
+        else if (hr >= 12 && hr < 17) slots.afternoon++;
+        else if (hr >= 17 && hr < 22) slots.evening++;
+        else slots.night++;
+
+        if (!personStats[m.sender]) personStats[m.sender] = { msgs: 0, words: 0 };
+        personStats[m.sender].msgs++;
+
+        const ems = m.text.match(emojiRegex);
+        if (ems) ems.forEach(e => { emojiMap[e] = (emojiMap[e] || 0) + 1; });
+
+        const words = m.text
+          .toLowerCase()
+          .replace(/https?:\/\/\S+/g, '')
+          .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+          .split(/\s+/)
+          .filter(w => w.length >= 3 && !STOP_WORDS.has(w) && !/^\d+$/.test(w));
+
+        totalWords += words.length;
+        personStats[m.sender].words += words.length;
+        words.forEach(w => { wordMap[w] = (wordMap[w] || 0) + 1; });
+      });
+
+      const topWords = Object.entries(wordMap).sort((a, b) => b[1] - a[1]).slice(0, 20);
+      const topEmojis = Object.entries(emojiMap).sort((a, b) => b[1] - a[1]).slice(0, 12);
+      const busiestDateEntry = Object.entries(dateCounts).sort((a, b) => b[1] - a[1])[0];
+      const busiestMonthEntry = Object.entries(monthCounts).sort((a, b) => b[1] - a[1])[0];
+      const firstMsg = nonSys[0];
+      const lastMsg = nonSys[nonSys.length - 1];
+      const totalTimed = nonSys.length || 1;
+      const isCocoa = currentTheme === 'cocoa';
+
+      // Adapt Modal Shell for Cocoa vs Light Palettes
+      if (isCocoa) {
+        insightsPanel.className = 'glass-panel-dark text-white rounded-[2.25rem] max-w-4xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto space-y-6 transition-colors duration-300';
+        insightsHeader.className = 'flex items-start justify-between border-b border-white/20 pb-4';
+        insightsBadge.className = 'text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-[#3c5247]/85 text-[#e6f7ed] font-bold backdrop-blur-md border border-white/25';
+        insightsTitle.className = 'font-serif-cozy text-2xl font-bold text-white mt-1.5 drop-shadow-sm';
+        insightsSubtitle.className = 'text-xs font-medium text-[#e5dad0]';
+        closeInsightsBtn.className = 'p-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-lg leading-none transition backdrop-blur-md border border-white/20';
+      } else {
+        insightsPanel.className = 'glass-panel text-[#171310] rounded-[2.25rem] max-w-4xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto space-y-6 transition-colors duration-300';
+        insightsHeader.className = 'flex items-start justify-between border-b border-black/15 pb-4';
+        insightsBadge.className = 'text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-[#d9ece1]/90 text-[#1d4234] font-bold backdrop-blur-md border border-white/90';
+        insightsTitle.className = 'font-serif-cozy text-2xl font-bold text-[#14100d] mt-1.5';
+        insightsSubtitle.className = 'text-xs font-semibold text-[#3b322b]';
+        closeInsightsBtn.className = 'p-2.5 rounded-2xl bg-white/55 hover:bg-white/80 text-[#171310] text-lg leading-none transition backdrop-blur-md border border-white/80';
+      }
+
+      const cardBase = isCocoa
+        ? 'bg-[#171413]/45 hover:bg-[#171413]/60 backdrop-blur-2xl border-white/22 text-white shadow-[0_8px_24px_rgba(0,0,0,0.35),inset_0_1px_1px_rgba(255,255,255,0.2)]'
+        : 'bg-white/48 hover:bg-white/62 backdrop-blur-2xl border-white/85 text-[#171310] shadow-[0_8px_24px_rgba(60,50,40,0.08),inset_0_1.5px_1.5px_rgba(255,255,255,0.92)]';
+      const mutedText = isCocoa ? 'text-[#e5dad0] font-medium' : 'text-[#3b322b] font-semibold';
+      const chipBase = isCocoa
+        ? 'bg-[#171413]/55 hover:bg-[#171413]/75 backdrop-blur-xl border-white/25 text-white font-semibold'
+        : 'bg-white/55 hover:bg-white/80 backdrop-blur-xl border-white/85 text-[#171310] font-semibold';
+
+      insightsBody.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-4 rounded-3xl border shadow-sm transition ${cardBase}">
+            <div class="text-xs ${mutedText}">Total Messages</div>
+            <div class="font-serif-cozy text-2xl font-bold ${isCocoa ? 'text-[#a7f3d0]' : 'text-[#1e523f]'} mt-1">${nonSys.length.toLocaleString()}</div>
+          </div>
+          <div class="p-4 rounded-3xl border shadow-sm transition ${cardBase}">
+            <div class="text-xs ${mutedText}">Total Words</div>
+            <div class="font-serif-cozy text-2xl font-bold ${isCocoa ? 'text-[#fdbba8]' : 'text-[#993b22]'} mt-1">${totalWords.toLocaleString()}</div>
+          </div>
+          <div data-jump-msg="${dateFirstId[busiestDateEntry[0]]}" class="cursor-pointer p-4 rounded-3xl backdrop-blur-2xl border shadow-sm transition ${
+            isCocoa
+              ? 'bg-[#284236]/55 border-[#86efac]/45 hover:bg-[#284236]/75 text-white'
+              : 'bg-[#cbe6d6]/55 border-white/85 hover:bg-[#cbe6d6]/75 text-[#12261e]'
+          }">
+            <div class="text-xs font-bold ${isCocoa ? 'text-[#a7f3d0]' : 'text-[#1b4d3a]'}">Peak Day (Jump →)</div>
+            <div class="font-serif-cozy text-lg font-bold mt-1 ${isCocoa ? 'text-white' : 'text-[#0f1f19]'}">${busiestDateEntry[0]}</div>
+            <div class="text-[11px] font-semibold ${isCocoa ? 'text-[#e6f7ed]' : 'text-[#1f4234]'}">${busiestDateEntry[1]} messages</div>
+          </div>
+          <div class="p-4 rounded-3xl backdrop-blur-2xl border shadow-sm transition ${
+            isCocoa
+              ? 'bg-[#57322b]/55 border-[#fca5a5]/45 text-white'
+              : 'bg-[#f8d2cb]/55 border-white/85 text-[#2b1410]'
+          }">
+            <div class="text-xs font-bold ${isCocoa ? 'text-[#fdbba8]' : 'text-[#8c321c]'}">Peak Month</div>
+            <div class="font-serif-cozy text-lg font-bold mt-1 ${isCocoa ? 'text-white' : 'text-[#24100c]'}">${busiestMonthEntry[0]}</div>
+            <div class="text-[11px] font-semibold ${isCocoa ? 'text-[#fae3de]' : 'text-[#592317]'}">${busiestMonthEntry[1]} messages</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div data-jump-msg="${firstMsg.id}" class="cursor-pointer p-4 rounded-3xl border hover:border-[#6b9080] shadow-sm transition ${cardBase}">
+            <div class="text-xs font-bold ${isCocoa ? 'text-[#a7f3d0]' : 'text-[#1e523f]'} mb-1">🌱 First Memory (${firstMsg.date}) — Click to Relive →</div>
+            <div class="font-serif-cozy italic text-sm font-medium line-clamp-2 ${isCocoa ? 'text-white' : 'text-[#14100d]'}">“${firstMsg.text}”</div>
+            <div class="text-[11px] ${mutedText} mt-1.5">— ${firstMsg.sender}</div>
+          </div>
+          <div data-jump-msg="${lastMsg.id}" class="cursor-pointer p-4 rounded-3xl border hover:border-[#c97a63] shadow-sm transition ${cardBase}">
+            <div class="text-xs font-bold ${isCocoa ? 'text-[#fdbba8]' : 'text-[#993b22]'} mb-1">📖 Latest Memory (${lastMsg.date}) — Click to Jump →</div>
+            <div class="font-serif-cozy italic text-sm font-medium line-clamp-2 ${isCocoa ? 'text-white' : 'text-[#14100d]'}">“${lastMsg.text}”</div>
+            <div class="text-[11px] ${mutedText} mt-1.5">— ${lastMsg.sender}</div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-3xl border shadow-sm space-y-3 ${cardBase}">
+          <h4 class="font-serif-cozy font-bold text-base ${isCocoa ? 'text-white' : 'text-[#14100d]'}">⏰ Favourite Talking Sequence (Time of Day)</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl backdrop-blur-xl border ${
+              isCocoa
+                ? 'bg-[#453621]/55 border-[#fde68a]/40 text-[#fef3c7]'
+                : 'bg-[#fef2d6]/65 border-white/85 text-[#4a2e05]'
+            }">
+              <div class="font-bold">🌅 Morning (6am–12pm)</div>
+              <div class="font-serif-cozy text-xl font-bold mt-1">${Math.round((slots.morning / totalTimed) * 100)}%</div>
+              <div class="font-semibold">${slots.morning} msgs</div>
+            </div>
+            <div class="p-3.5 rounded-2xl backdrop-blur-xl border ${
+              isCocoa
+                ? 'bg-[#213d31]/55 border-[#86efac]/40 text-[#dcfce7]'
+                : 'bg-[#dff0e5]/65 border-white/85 text-[#133829]'
+            }">
+              <div class="font-bold">☀️ Day (12pm–5pm)</div>
+              <div class="font-serif-cozy text-xl font-bold mt-1">${Math.round((slots.afternoon / totalTimed) * 100)}%</div>
+              <div class="font-semibold">${slots.afternoon} msgs</div>
+            </div>
+            <div class="p-3.5 rounded-2xl backdrop-blur-xl border ${
+              isCocoa
+                ? 'bg-[#4a2820]/55 border-[#fca5a5]/40 text-[#fee2e2]'
+                : 'bg-[#fae3dc]/65 border-white/85 text-[#5c1e0e]'
+            }">
+              <div class="font-bold">🌇 Evening (5pm–10pm)</div>
+              <div class="font-serif-cozy text-xl font-bold mt-1">${Math.round((slots.evening / totalTimed) * 100)}%</div>
+              <div class="font-semibold">${slots.evening} msgs</div>
+            </div>
+            <div class="p-3.5 rounded-2xl backdrop-blur-xl border ${
+              isCocoa
+                ? 'bg-[#31264a]/55 border-[#c4b5fd]/40 text-[#ede9fe]'
+                : 'bg-[#e6e0f5]/65 border-white/85 text-[#29194d]'
+            }">
+              <div class="font-bold">🌙 Late Night (10pm–6am)</div>
+              <div class="font-serif-cozy text-xl font-bold mt-1">${Math.round((slots.night / totalTimed) * 100)}%</div>
+              <div class="font-semibold">${slots.night} msgs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-3xl border shadow-sm space-y-3 ${cardBase}">
+          <h4 class="font-serif-cozy font-bold text-base ${isCocoa ? 'text-white' : 'text-[#14100d]'}">💬 Most Used Words (Click to Search)</h4>
+          <div class="flex flex-wrap gap-2">
+            ${topWords.map(([w, c]) => `<button data-filter-word="${w}" class="px-3.5 py-1.5 rounded-full border text-xs shadow-sm transition ${chipBase}">“${w}” <span class="opacity-80">×${c}</span></button>`).join('')}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-3xl border shadow-sm space-y-3 ${cardBase}">
+            <h4 class="font-serif-cozy font-bold text-base ${isCocoa ? 'text-white' : 'text-[#14100d]'}">🥰 Most Expressed Emojis</h4>
+            <div class="flex flex-wrap gap-2">
+              ${topEmojis.map(([e, c]) => `<button data-filter-word="${e}" class="px-3 py-1.5 rounded-2xl border text-sm shadow-sm transition ${chipBase}">${e} <span class="text-xs opacity-85">×${c}</span></button>`).join('') || `<span class="text-xs ${mutedText}">No emojis detected</span>`}
+            </div>
+          </div>
+          <div class="p-5 rounded-3xl border shadow-sm space-y-3 ${cardBase}">
+            <h4 class="font-serif-cozy font-bold text-base ${isCocoa ? 'text-white' : 'text-[#14100d]'}">💌 Who Messaged More & Less</h4>
+            <div class="space-y-2.5">
+              ${Object.entries(personStats).sort((a, b) => b[1].msgs - a[1].msgs).map(([name, st]) => {
+                const pct = Math.round((st.msgs / totalTimed) * 100);
+                return `
+                  <div>
+                    <div class="flex justify-between text-xs mb-1 ${isCocoa ? 'text-white' : 'text-[#14100d]'}">
+                      <span class="font-bold">${name}</span>
+                      <span class="${mutedText}">${st.msgs.toLocaleString()} msgs (${pct}%) • ${st.words} words</span>
+                    </div>
+                    <div class="w-full h-2.5 ${isCocoa ? 'bg-white/20' : 'bg-black/15'} rounded-full overflow-hidden">
+                      <div class="h-full bg-[#4a7c66]" style="width:${pct}%"></div>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      insightsModal.classList.remove('hidden');
+    });
+
+    insightsBody.addEventListener('click', (e) => {
+      const wordBtn = e.target.closest('[data-filter-word]');
+      if (wordBtn) {
+        const w = wordBtn.dataset.filterWord;
+        insightsModal.classList.add('hidden');
+        searchQuery = w;
+        searchInput.value = w;
+        if (mobileSearchInput) mobileSearchInput.value = w;
+        renderMessages(true);
+        return;
+      }
+      const jumpCard = e.target.closest('[data-jump-msg]');
+      if (jumpCard) {
+        const msgId = Number(jumpCard.dataset.jumpMsg);
+        insightsModal.classList.add('hidden');
+        jumpToMessageSmoothly(msgId);
+      }
+    });
+
+    closeInsightsBtn.addEventListener('click', () => insightsModal.classList.add('hidden'));
+    insightsModal.addEventListener('click', (e) => {
+      if (e.target === insightsModal) insightsModal.classList.add('hidden');
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length) handleFiles(e.target.files);
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-[#6b9080]');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('border-[#6b9080]');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#6b9080]');
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+
+    backUploadBtn.addEventListener('click', () => {
+      readerScreen.classList.add('hidden');
+      uploadScreen.classList.remove('hidden');
+      fileInput.value = '';
+    });
+
+    demoBtn.addEventListener('click', () => {
+      const sampleChat = `[14/10/2023, 09:16:04 AM] Maya: Guys!! I just booked the wooden cabin near Pine Lake for this weekend! 🌲🏡✨
+[14/10/2023, 09:16:45 AM] Aarav: Wait seriously?! The one with the fairy lights on the deck overlooking the mountains?
+[14/10/2023, 09:17:12 AM] Maya: YES! I'm packing extra blankets, hot chocolate, and our Polaroid camera ☕📸
+[14/10/2023, 09:18:10 AM] Sam: I'm bringing my acoustic guitar and cinnamon rolls. Best autumn weekend ever 🍂🎸
+[22/10/2023, 08:45:30 PM] Sam: Sitting around the bonfire right now. Posting this here so when we read this backup years later, we remember this exact night:
+Maya burnt 4 marshmallows in a row, Aarav played the same 3 chords for an hour, and the sky has more stars than I've seen in ten years. ✨🌌🔥
+[22/10/2023, 08:47:12 PM] Maya: HEY! Charred marshmallow is superior and I stand by it!! 😤🔥❤️
+[22/10/2023, 08:48:05 PM] Aarav: Honestly one of the best nights of my life. Every time I read through our old messages it feels like a warm hug. 🥰📖`;
+      loadConversation('Autumn Cabin Keepsake 🍂🏡', sampleChat);
+    });
+  </script>
+</body>
+</html>
